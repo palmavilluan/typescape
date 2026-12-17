@@ -9,7 +9,7 @@ var map_is_visible = 1;
 
 const icon_width_base = 14.8;
 const icon_height_base = 21.0;
-const icon_scale_base = 4;
+const icon_scale_base = 6;
 
 var icon_width = icon_width_base * icon_scale_base;
 var icon_height = icon_height_base * icon_scale_base;
@@ -65,17 +65,36 @@ var icon_height = icon_height_base * icon_scale_base;
 
     }
 
-     const popup_click = new popup_thumb();
+    const popup_click = new popup_thumb();
 
-     const popup_1 = new popup_thumb();
+    const popup_1 = new popup_thumb();
 
-     popup_1.setContent("<b>Hallo Welt!</b>")
+   
+
+    const popup_img = document.createElement("img")
+    popup_img.classList.add("popup_img")
+    popup_img.src = "../00_assets/01_pics/initialeSkizze_sprachSkizzen_20260802_0000_small.jpg"
+
+    const popup_div = document.createElement("div")
+    popup_div.classList.add("popup_div")
+
+    popup_div.appendChild(popup_img)
+    
+    popup_1.setContent(popup_div)
+
+    /* popup_1.setContent("<b>Hallo Welt!</b>") */
+
+
+     
+
+     
 
 
 
 //ABSCHNITT leaflet fill
 const marker_1 = new Marker([46.9480, 7.4474], {icon: icon_1}).addTo(map);
 marker_1.bindPopup(popup_1)
+
 
 const marker_2 = new Marker([46.9442, 7.42771], {icon: icon_1}).addTo(map);
 marker_2.bindPopup(popup_1)
@@ -144,3 +163,4 @@ function num_round(n, len){
   return Number(n.toPrecision(len).toString().slice(0,len))
 
 }
+
