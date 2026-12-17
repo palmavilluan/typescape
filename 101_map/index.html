@@ -1,15 +1,23 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
+	
+  <meta charset="utf-8">
+	
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+	
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.css">
   <link rel="stylesheet" href="css/style.css">
 
 	<script type="importmap">
 		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.6/dist/leaflet.js"}}
 	</script>
+
+  <script type="module" src="js/script.js"></script>
+
 </head>
+
+
 <body>
 	<div id="map" style="height: 90vh; width: 50vw "></div>
 
@@ -25,7 +33,7 @@
   
   
   <script type="module">
-		import {LeafletMap, TileLayer, Marker, Popup, Icon} from 'leaflet';
+		/* import {LeafletMap, TileLayer, Marker, Popup, Icon} from 'leaflet';
 
     var show_map = 1;
     var cur_img;
@@ -100,7 +108,7 @@
     const but_toggleMap = document.querySelector('#but_toggleMap')
 
     but_toggleMap.addEventListener("click", set_showMap)
-
+ */
 	</script>
 
   
