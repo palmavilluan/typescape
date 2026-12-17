@@ -2,8 +2,18 @@ body {
   margin: 0;
 }
 
-#map {
-    background: rgba(1, 1, 1, 0)
+#body_container{
+  width: 100vw;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+
+}
+
+
+#map_container{
+    background: rgba(255, 255, 255, 0)
 }
 
 .leaflet-popup-tip-container{
@@ -13,7 +23,15 @@ body {
 
 
 .leaflet-popup-content-wrapper{
-
   border-radius: 0;
 
 }
+
+
+.leaflet-control-attribution{
+  display: none;
+}
+
+
+
+
