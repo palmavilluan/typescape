@@ -27,7 +27,7 @@ var icon_height = icon_height_base * icon_scale_base;
 
 
     //BEREICH icon
-    class thumbIcon extends Icon {
+    class icon_thumb extends Icon {
       static defaultOptions = {
       iconSize:     [icon_width, icon_height], 
       iconAnchor:   [icon_width/2, icon_height/2],
@@ -35,29 +35,47 @@ var icon_height = icon_height_base * icon_scale_base;
       };
     }
 
-    const icon_1 = new thumbIcon({iconUrl: '../00_assets/01_pics/initialeSkizze_sprachSkizzen_20260802_0000_small.jpg'})
+    const icon_1 = new icon_thumb({iconUrl: '../00_assets/01_pics/initialeSkizze_sprachSkizzen_20260802_0000_small.jpg'})
 
-
-
-/*     const icon = new Icon({
-      iconUrl: '../00_assets/01_pics/initialeSkizze_sprachSkizzen_20260802_0000_small.jpg',
-      shadowUrl: '../00_assets/01_pics/initialeSkizze_sprachSkizzen_20260802_0000_small.jpg',
-      iconSize:     [icon_width, icon_height], // size of the icon
-      shadowSize:   [icon_width, icon_height], // size of the shadow
-      iconAnchor:   [icon_width/2, icon_height/2], // point of the icon which will correspond to marker's location
-      shadowAnchor: [icon_width/2, icon_height/2],  // the same for the shadow
-      popupAnchor:  [0, icon_height/2] // point from which the popup should open relative to the iconAnchor
-    });
- */
 
     //BEREICH popup
-    const popup = new Popup()
+
+    const popup_options = {
+      pane: 'popupPane',
+      offset: [0, 7],
+      maxWidth: 300,
+      minWidth: 50,
+      maxHeight: null,
+      autoPan: true,
+      autoPanPadding: [5, 5],
+      keepInView: false,
+      closeButton: false,
+      autoClose: true,
+      className: '',
+      trackResize: true,
+      closeOnClick: true
+
+    }
+
+
+    class popup_thumb extends Popup {
+
+      static defaultOptions = popup_options
+
+
+    }
+
+     const popup_click = new popup_thumb();
+
+     const popup_1 = new popup_thumb();
+
+     popup_1.setContent("<b>Hallo Welt!</b>")
 
 
 
 //ABSCHNITT leaflet fill
 const marker = new Marker([46.9480, 7.4474], {icon: icon_1}).addTo(map);
-marker.bindPopup("<b>Hello world!</b><br>I am a popup.")
+marker.bindPopup(popup_1)
 
 
 
@@ -65,15 +83,22 @@ marker.bindPopup("<b>Hello world!</b><br>I am a popup.")
 //ABSCHNITT funktionen
 
 
-//FUNKTION onMapClick
-function onMapClick(e) {
-  popup
+//FUNKTION map_onClick
+function map_onClick(e) {
+
+  const lat = num_round(e.latlng.lat, 7)
+  const lng = num_round(e.latlng.lng, 7)
+
+  popup_click
     .setLatLng(e.latlng)
-    .setContent("You clicked the map at " + e.latlng.toString())
+    .setContent(`[${lat}, ${lng}]`)
     .openOn(map);
+
+    console.log("clicked at:", e.latlng)
+
 }//ENDE
 
-map.on('click', onMapClick);
+map.on('click', map_onClick);
 
 
 //FUNKTION
@@ -103,3 +128,10 @@ function map_toggle(){
 const map_toggle_btn = document.querySelector('#map_toggle_btn')
 
 map_toggle_btn.addEventListener("click", map_toggle)
+
+
+function num_round(n, len){
+
+  return Number(n.toPrecision(len).toString().slice(0,len))
+
+}
