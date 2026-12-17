@@ -9,10 +9,15 @@ var map_is_visible = 1;
 
 const icon_width_base = 14.8;
 const icon_height_base = 21.0;
-const icon_scale_base = 6;
+const icon_scale_base = 4;
 
 var icon_width = icon_width_base * icon_scale_base;
 var icon_height = icon_height_base * icon_scale_base;
+
+const popup_scale_base = 4;
+
+var popup_width = icon_width_base * icon_scale_base * popup_scale_base;
+var popup_height = icon_height_base * icon_scale_base * popup_scale_base;
 
 
 //ABSCHNITT leaflet create
@@ -42,10 +47,10 @@ var icon_height = icon_height_base * icon_scale_base;
 
     const popup_options = {
       pane: 'popupPane',
-      offset: [0, 7],
-      maxWidth: 300,
+      offset: [0, popup_width/2],
+      maxWidth: popup_width,
       minWidth: 50,
-      maxHeight: null,
+      maxHeight:null,
       autoPan: true,
       autoPanPadding: [5, 5],
       keepInView: false,
