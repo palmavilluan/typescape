@@ -74,8 +74,17 @@ var icon_height = icon_height_base * icon_scale_base;
 
 
 //ABSCHNITT leaflet fill
-const marker = new Marker([46.9480, 7.4474], {icon: icon_1}).addTo(map);
-marker.bindPopup(popup_1)
+const marker_1 = new Marker([46.9480, 7.4474], {icon: icon_1}).addTo(map);
+marker_1.bindPopup(popup_1)
+
+const marker_2 = new Marker([46.9442, 7.42771], {icon: icon_1}).addTo(map);
+marker_2.bindPopup(popup_1)
+
+const marker_3 = new Marker([46.9432, 7.40684], {icon: icon_1}).addTo(map);
+marker_3.bindPopup(popup_1)
+
+
+
 
 
 
