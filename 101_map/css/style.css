@@ -1,0 +1,19 @@
+body {
+  margin: 0;
+}
+
+#map {
+    background: rgba(1, 1, 1, 0)
+}
+
+.leaflet-popup-tip-container{
+
+  display: none;
+}
+
+
+.leaflet-popup-content-wrapper{
+
+  border-radius: 0;
+
+}
