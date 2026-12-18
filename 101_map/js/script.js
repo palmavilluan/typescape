@@ -3,7 +3,6 @@ console.log("loaded: script.js")
 //ABSCHNITT import
 import {LeafletMap, TileLayer, Marker, Popup, Icon} from 'leaflet';
 
-
 //ABSCHNITT variabeln
 var map_is_visible = 1;
 
@@ -18,7 +17,6 @@ const popup_scale_base = 4;
 
 var popup_width = icon_width_base * icon_scale_base * popup_scale_base;
 var popup_height = icon_height_base * icon_scale_base * popup_scale_base;
-
 
 //ABSCHNITT leaflet create
 
@@ -44,7 +42,6 @@ var popup_height = icon_height_base * icon_scale_base * popup_scale_base;
 
 
     //BEREICH popup
-
     const popup_options = {
       pane: 'popupPane',
       offset: [0, popup_width/2],
@@ -64,11 +61,12 @@ var popup_height = icon_height_base * icon_scale_base * popup_scale_base;
 
 
     class popup_thumb extends Popup {
-
       static defaultOptions = popup_options
 
-
     }
+
+
+
 
     const popup_click = new popup_thumb();
 
@@ -90,9 +88,61 @@ var popup_height = icon_height_base * icon_scale_base * popup_scale_base;
     /* popup_1.setContent("<b>Hallo Welt!</b>") */
 
 
-     
+    var table;
+    var table_path = "../../00_assets/tSpace_tabelle.csv";
 
-     
+
+    function table_load(path){
+      return new Promise ((resolve, reject) => {
+
+        Papa.parse(path, {
+          download: true,
+          header: true,
+          skipEmptyLines: true,
+          complete: function(results) {
+                resolve(results.data);
+            },
+          error: function(err) {
+                reject(err);
+            }
+        })
+
+      })
+
+    }
+
+
+    async function start(){
+
+      try {
+        table = await table_load(table_path);
+
+        console.log("table: ", table)
+      } catch (err){
+        console.error("Failed to load CSV:", err)
+      }
+    }
+
+
+    start();
+
+
+
+/* Papa.parse("../../00_assets/tSpace_tabelle.csv", {
+	download: true,
+  header: true,
+  skipEmptyLines: true,
+  complete: function(results) {
+        tabelle = results.data;
+
+    },
+    error: function(err) {
+        console.error("Failed to load CSV:", err);
+    }
+
+})
+
+console.log("tabelle: ", tabelle) */
 
 
 
